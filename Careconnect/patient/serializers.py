@@ -2,6 +2,7 @@
 from rest_framework import serializers
 from django.contrib.auth.models import User
 from patient.models import Appointment
+from datetime import datetime,time,timedelta
 
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
@@ -23,5 +24,11 @@ class AppointmentSerializer(serializers.ModelSerializer):
         d=data['doctor']
         date=data['appointment_date']
         a=Appointment.objects.filter(doctor=d,appointment_date=date).last()
-        if a.token_number==25:
-            raise serializers.ValidationError("slots are full")
+        if a:
+            if a.token_number==25:
+                raise serializers.ValidationError("slots are full")
+
+        today_date=datetime.today().date()
+        if date<today_date:
+            raise serializers.ValidationError("Invalid Date")
+        return data
