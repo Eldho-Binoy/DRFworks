@@ -23,8 +23,8 @@ class RecipeListCreate(APIView):
         return Response(serializer_instance.data)
 
 
-class RecipeSearch(APIView):
-    def get(self,request):
+# class RecipeSearch(APIView):
+#     def get(self,request):
 
 
 class RecipeRetrieveUpdateDelete(APIView):
@@ -46,7 +46,7 @@ class RecipeRetrieveUpdateDelete(APIView):
             return Response(serializer_instance.errors,status=status.HTTP_400_BAD_REQUEST)
 
     #delete recipe
-    def delete(self,request,pk):
-        # qs=Recipe.objects.all(id=pk)
-        qs.delete()
-        return Response({"message":"deleted"})
+    # def delete(self,request,pk):
+    #     qs=get_objects_or_404(Recipe,id=pk)
+    #     qs.delete()
+    #     return Response({"message":"deleted"})
