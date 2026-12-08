@@ -29,8 +29,8 @@ class CreateReview(APIView):
 
 
 class ReadReview(APIView):
-    def get(self,request,pk):
-        r=Reviews.objects.filter(recipe=pk)
+    def get(self,request):
+        r=Reviews.objects.get()
         serializer_instance=ReviewSerializer(r,many=True)
         return Response(serializer_instance.data)
 

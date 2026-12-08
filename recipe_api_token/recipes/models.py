@@ -9,3 +9,6 @@ class Recipe(models.Model):
     cuisine=models.CharField(max_length=20)
     image=models.ImageField(upload_to="recipes",null=True,blank=True)
     created = models.DateField(auto_now_add=True)
+
+    def __str__(self):
+        return self.recipe_name

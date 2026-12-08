@@ -9,3 +9,6 @@ class Reviews(models.Model):
     user=models.ForeignKey(User,on_delete=models.CASCADE)
     recipe=models.ForeignKey(Recipe,on_delete=models.CASCADE)
     created=models.DateField(auto_now_add=True,null=True)
+
+    def __str__(self):
+        return self.user.username

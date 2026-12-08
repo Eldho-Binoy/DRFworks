@@ -21,7 +21,7 @@ from reviews import views
 
 urlpatterns = [
     path('reviews',views.CreateReview.as_view()),
-    path('reviews/<int:pk>',views.ReadReview.as_view()),
+    path('read',views.ReadReview.as_view()),
     path('update/<int:pk>',views.UpdateReview.as_view()),
     path('delete/<int:pk>',views.DeleteReview.as_view()),
 
