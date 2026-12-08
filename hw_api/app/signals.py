@@ -23,8 +23,7 @@ def welcome_email(sender, instance, created, **kwargs):
         # # account_sid = os.environ["TWILIO_ACCOUNT_SID"]
         # # auth_token = os.environ["TWILIO_AUTH_TOKEN"]
         #
-        # account_sid = "AC8cc166d5aab2e111873397784de66ef0"
-        # auth_token = "03a3b398e342dc7f1b83efc52364145d"
+
         #
         # client = Client(account_sid, auth_token)
         #
